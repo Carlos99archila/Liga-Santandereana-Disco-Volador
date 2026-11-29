@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "BlazorLiga",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-ASjUlUubGxMwxLOXHXLMiE6jf7XRuuZb92aG+LLSBx0=",
+    "hash": "sha256-chJ1kOHHlDnTi+NmPrvelrN+P8qw/QTTvK9A4ElOmkE=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.rjbmzc4jpg.js"
@@ -1242,16 +1242,16 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "BlazorLiga.wasm",
-        "name": "BlazorLiga.xqrd8skr7u.wasm",
-        "hash": "sha256-Rzpy+D7bHhXPLZW7QJl7TG5r/MwLl6k1FyMtUGPWYVY=",
+        "name": "BlazorLiga.gtjax2uif5.wasm",
+        "hash": "sha256-1OtBLVCpOvRmw74eWcOtTEv2Nh8yZAVPFtPcsD3z04c=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "BlazorLiga.pdb",
-        "name": "BlazorLiga.6i7cy06wcp.pdb",
-        "hash": "sha256-/nKyWWssw69ZtbdVJWjcCOXc7bvp7thulki8IRoQpv4=",
+        "name": "BlazorLiga.ocgwid3u03.pdb",
+        "hash": "sha256-yHDzaF+jGFJszoZoSk+aR4zbUSprY7tLhnO6DJ/ApYg=",
         "cache": "force-cache"
       }
     ],

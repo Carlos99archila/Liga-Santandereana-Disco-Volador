@@ -3,16 +3,16 @@
 <PageTitle>Resultados</PageTitle>
 
 <div class="container-primary">
-    <h1 class="text-center p-3 pb-0">RESULTADOS</h1>
+    <h1 class="text-center p-3 pb-0 mb-0">RESULTADOS</h1>
 
-    <nav class="navbar">
+    <nav class="navbar p-3">
         <div class="container-fluid justify-content-center">
             <button class="@GetButtonClass("Mixto")" @onclick='() => Seleccionar("Mixto")'>
                 Mixto
             </button>
 
-            <button class="@GetButtonClass("Maculino")" @onclick='() => Seleccionar("Maculino")'>
-                Maculino
+            <button class="@GetButtonClass("Masculino")" @onclick='() => Seleccionar("Masculino")'>
+                Masculino
             </button>
 
             <button class="@GetButtonClass("Femenino")" @onclick='() => Seleccionar("Femenino")'>
@@ -33,16 +33,52 @@
 
 @if (opcionSeleccionada == "Mixto")
 {
-    <div class="container-primary">
-        <h1 class="text-center p-3 pb-0">1</h1>
-    </div>
+    for (int i = 0; i < mix.Count(); i++)
+    {
+        var item = mix.ElementAt(i);
+        <div class="@(i % 2 == 0 ? "container-primary" : "container-secondary")">
+            <div class="row align-items-center m-0 p-0">
+                <div class="col-md-6 col-sm-12 px-3 @(i % 2 == 0 ? "" : "order-1 order-md-2")">
+                    <h2 class="text-center pt-3">@item.Key</h2>
+                    <p>
+                        @item.Value.Nombre<br>
+                        @item.Value.Lugar<br>
+                        @item.Value.Puesto
+                    </p>
+                </div>
+                <div class="col-md-6 col-sm-12 m-0 p-0 @(i % 2 == 0 ? "" : "order-2 order-md-1")">
+                    <div class="foto-modalidad">
+                        <img src="@($"images/resultados/mix/mix{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 }
 
-@if (opcionSeleccionada == "Maculino")
+@if (opcionSeleccionada == "Masculino")
 {
-    <div class="container-primary">
-        <h1 class="text-center p-3 pb-0">2</h1>
-    </div>
+    for (int i = 0; i < mix.Count(); i++)
+    {
+        var item = mix.ElementAt(i);
+        <div class="@(i % 2 == 0 ? "container-primary" : "container-secondary")">
+            <div class="row align-items-center m-0 p-0">
+                <div class="col-md-6 col-sm-12 px-3 @(i % 2 == 0 ? "" : "order-1 order-md-2")">
+                    <h2 class="text-center pt-3">@item.Key</h2>
+                    <p>
+                        @item.Value.Nombre<br>
+                        @item.Value.Lugar<br>
+                        @item.Value.Puesto
+                    </p>
+                </div>
+                <div class="col-md-6 col-sm-12 m-0 p-0 @(i % 2 == 0 ? "" : "order-2 order-md-1")">
+                    <div class="foto-modalidad">
+                        <img src="@($"images/resultados/mix/mix{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 }
 
 @if (opcionSeleccionada == "Femenino")
@@ -63,25 +99,11 @@
 {
     <div class="container-primary">
         <h1 class="text-center p-3 pb-0">5</h1>
+
+        <p>
+            IV Juegos Deportivos Nacionales de Mar y Playa 2021<br>
+            Disputado en el Golfo de Morrosquillo, Tolú y Coveñas<br>
+            4.º puesto
+        </p>
     </div>
 }
-
-<div class="container-primary">
-    <div class="row align-items-center m-0 p-0">
-        <div class="col-md-6 col-sm-12 px-3">
-            <h2 class="text-center pt-3">DISC GOLF</h2>
-            <p>
-                El Disc Golf es una disciplina deportiva individual o por equipos en la que los jugadores deben recorrer
-                diferentes estaciones lanzando discos voladores hacia canastas metálicas especiales, buscando completar
-                cada recorrido con el menor número de lanzamientos posible.<br> Es una actividad que requiere precisión,
-                concentración y habilidad técnica, combinando la estrategia deportiva con el contacto con la naturaleza.
-                Puede practicarse de manera recreativa o competitiva en parques y espacios al aire libre.
-            </p>
-        </div>
-        <div class="col-md-6 col-sm-12 m-0 p-0">
-            <div class="foto-modalidad">
-                <img src="images/modalidades/discgolf.jpg" lass="mod-img" alt="Ultimate Frisbee en césped" />
-            </div>
-        </div>
-    </div>
-</div>

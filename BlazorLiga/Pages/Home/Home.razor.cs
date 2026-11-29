@@ -6,15 +6,6 @@ namespace BlazorLiga.Pages.Home;
 
 public partial class Home : ComponentBase
 {
-    private readonly List<string> imagenes =
-    [
-        "images/teams/Comunidad Cacique.png",
-        "images/teams/Lebrija.png",
-        "images/teams/Resistencia.png",
-        "images/teams/Sudacas.png",
-        "images/teams/Voltaje.png",
-        "images/teams/Zen.png"
-    ];
 
     private readonly Dictionary<string, Club> equipos = new()
     {
