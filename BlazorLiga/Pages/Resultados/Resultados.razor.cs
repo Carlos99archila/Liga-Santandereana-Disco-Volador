@@ -61,9 +61,51 @@ public partial class Resultados : ComponentBase
             Nombre = "I Torneo Nacional Interligas FECODV",
             Lugar = "Disputado en Cali",
             Puesto = "5.º puesto"
+        }
+    };
+
+    private readonly Dictionary<string, InfoTorneo> masc = new()
+    {
+        ["2025"] = new InfoTorneo
+        {
+            Nombre = "VI Torneo Nacional Interligas FECODV",
+            Lugar = "Disputado en Bogotá",
+            Puesto = "#.º puesto"
         },
 
+        ["2024"] = new InfoTorneo
+        {
+            Nombre = "V Torneo Nacional Interligas FECODV",
+            Lugar = "Disputado en Bogotá",
+            Puesto = "#.º puesto"
+        },
 
+        ["2023"] = new InfoTorneo
+        {
+            Nombre = "IV Torneo Nacional Interligas FECODV",
+            Lugar = "Disputado en Bogotá",
+            Puesto = "#.º 🥈 puesto"
+        },
 
+        ["2022"] = new InfoTorneo
+        {
+            Nombre = "III Torneo Nacional Interligas FECODV",
+            Lugar = "Disputado en Ibagué",
+            Puesto = "#.º puesto"
+        },
+
+        ["2021"] = new InfoTorneo
+        {
+            Nombre = "II Torneo Nacional Interligas FECODV",
+            Lugar = "Disputado en Medellín",
+            Puesto = "#.º puesto"
+        },
+
+        ["2019"] = new InfoTorneo
+        {
+            Nombre = "I Torneo Nacional Interligas FECODV",
+            Lugar = "Disputado en Cali",
+            Puesto = "#.º puesto"
+        }
     };
 }

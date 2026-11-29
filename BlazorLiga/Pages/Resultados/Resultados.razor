@@ -58,9 +58,9 @@
 
 @if (opcionSeleccionada == "Masculino")
 {
-    for (int i = 0; i < mix.Count(); i++)
+    for (int i = 0; i < masc.Count(); i++)
     {
-        var item = mix.ElementAt(i);
+        var item = masc.ElementAt(i);
         <div class="@(i % 2 == 0 ? "container-primary" : "container-secondary")">
             <div class="row align-items-center m-0 p-0">
                 <div class="col-md-6 col-sm-12 px-3 @(i % 2 == 0 ? "" : "order-1 order-md-2")">
@@ -73,7 +73,7 @@
                 </div>
                 <div class="col-md-6 col-sm-12 m-0 p-0 @(i % 2 == 0 ? "" : "order-2 order-md-1")">
                     <div class="foto-modalidad">
-                        <img src="@($"images/resultados/mix/mix{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                        <img src="@($"images/resultados/masc/masc{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
                     </div>
                 </div>
             </div>
