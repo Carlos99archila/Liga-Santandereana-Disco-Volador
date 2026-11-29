@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlazorLiga")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bfdebab0b88fa2a4088d7596936c5f2b20a1c42e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+46206d84d4ef279a351edf459c9b34c75b6ad132")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlazorLiga")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlazorLiga")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
