@@ -3,13 +3,14 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
-
 
 /* CONTENIDO */
 .main-content[b-jye6gi3ctn] {
-    padding: 0px;
-    min-height: calc(100vh - 70px);
+    padding: 0;
+    min-height: 0;
+    flex: 0 0 auto;
 }
 
 .header-content[b-jye6gi3ctn] {
@@ -17,9 +18,11 @@
     color: var(--color-text);
 }
 
+/* FOOTER */
 .footer-content[b-jye6gi3ctn] {
     background-color: var(--color-background-footer);
     color: var(--color-text-footer);
+    width: 100%;
 }
 
 

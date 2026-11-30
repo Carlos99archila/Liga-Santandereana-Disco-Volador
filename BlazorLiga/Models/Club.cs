@@ -12,4 +12,5 @@ public class InfoTorneo
     public string Nombre { get; set; } = string.Empty;
     public string Lugar { get; set; } = string.Empty;
     public string Puesto { get; set; } = string.Empty;
+    public string Etiqueta { get; set; } = string.Empty;
 }

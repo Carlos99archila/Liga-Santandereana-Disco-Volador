@@ -4,46 +4,257 @@
 
 <PageTitle>Resultados</PageTitle>
 
-<div class="container-primary">
+<div class="container-primary pb-3">
     <h1 class="text-center p-3 pb-0 mb-0">RESULTADOS</h1>
 
-    <nav class="navbar p-3">
+    <nav class="navbar p-0">
         <div class="container-fluid justify-content-center">
-            <button class="@GetButtonClass("Mixto")" @onclick='() => Seleccionar("Mixto")'>
-                Mixto
+            <button class="btn btn-sm m-1 @(modalidadSeleccionada == "Cesped" ? "btn-dark " : "btn-outline-dark")"
+                    @onclick='() => SeleccionarModalidad("Cesped")'>
+                Cesped
             </button>
 
-            <button class="@GetButtonClass("Masculino")" @onclick='() => Seleccionar("Masculino")'>
-                Masculino
-            </button>
-
-            <button class="@GetButtonClass("Femenino")" @onclick='() => Seleccionar("Femenino")'>
-                Femenino
-            </button>
-
-            <button class="@GetButtonClass("Playa")" @onclick='() => Seleccionar("Playa")'>
+            <button class="btn btn-sm m-1 @(modalidadSeleccionada == "Playa" ? "btn-dark " : "btn-outline-dark")"
+                    @onclick='() => SeleccionarModalidad("Playa")'>
                 Playa
             </button>
 
-            <button class="@GetButtonClass("Sub-24")" @onclick='() => Seleccionar("Sub-24")'>
-                Sub-24
+            <button
+                class="btn btn-sm m-1 @(modalidadSeleccionada == "JuegosNacionales" ? "btn-dark " : "btn-outline-dark")"
+                @onclick='() => SeleccionarModalidad("JuegosNacionales")'>
+                Juegos Nacionales
             </button>
         </div>
     </nav>
+
+    @if (modalidadSeleccionada == "Cesped")
+    {
+        <nav class="navbar p-0">
+            <div class="container-fluid justify-content-center">
+                <button class="btn btn-sm m-1 @(ramaSeleccionada == "Mixto" ? "btn-secondary " : "btn-outline-secondary")"
+                        @onclick='() => SeleccionarRama("Mixto")'>
+                    Mixto
+                </button>
+
+                <button
+                    class="btn btn-sm m-1 @(ramaSeleccionada == "Femenino" ? "btn-secondary " : "btn-outline-secondary")"
+                    @onclick='() => SeleccionarRama("Femenino")'>
+                    Femenino
+                </button>
+
+                <button
+                    class="btn btn-sm m-1 @(ramaSeleccionada == "Masculino" ? "btn-secondary " : "btn-outline-secondary")"
+                    @onclick='() => SeleccionarRama("Masculino")'>
+                    Masculino
+                </button>
+
+                <button class="btn btn-sm m-1 @(ramaSeleccionada == "Junior" ? "btn-secondary " : "btn-outline-secondary")"
+                        @onclick='() => SeleccionarRama("Junior")'>
+                    Junior
+                </button>
+            </div>
+        </nav>
+    }
 </div>
 
 
-@if (opcionSeleccionada == "Mixto")
+@if (modalidadSeleccionada == "Cesped")
 {
-    for (int i = 0; i < mix.Count(); i+=2)
+    @if (ramaSeleccionada == "Mixto")
     {
-        var item = mix.ElementAt(i);
-        var item2 = i + 1 < mix.Count ? mix.ElementAt(i + 1): new();
+        for (int i = 0; i < mix.Count(); i += 2)
+        {
+            KeyValuePair<string, InfoTorneo> item = mix.ElementAt(i);
+            KeyValuePair<string, InfoTorneo>? item2 = i + 1 < mix.Count ? mix.ElementAt(i + 1) : null;
+        
+            <div class="@((i / 2) % 2 == 0 ? "container-primary" : "container-secondary")">
+                <div class="row align-items-center m-0 p-0">
+                    <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-1 order-md-2") @(item2 == null ? " offset-md-3" : "")">
+                        <h2 class="text-center pt-3">@item.Value.Etiqueta</h2>
+                        <p>
+                            @item.Value.Nombre<br>
+                            @item.Value.Lugar<br>
+                            @item.Value.Puesto
+                        </p>
+                    </div>
+                    <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-2 order-md-1")">
+                        <div class="foto-modalidad">
+                            <img src="@($"images/resultados/mix/mix{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                        </div>
+                    </div>
+
+                    @if (item2 != null)
+                    {
+                        <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-3 order-md-4")">
+                            <h2 class="text-center pt-3">@item2.Value.Value.Etiqueta</h2>
+                            <p>
+                                @item2.Value.Value.Nombre<br>
+                                @item2.Value.Value.Lugar<br>
+                                @item2.Value.Value.Puesto
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-4 order-md-3")">
+                            <div class="foto-modalidad">
+                                <img src="@($"images/resultados/mix/mix{item2.Value.Key}.jpg")" class="mod-img"
+                                     alt="@item2.Value.Key" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+
+    @if (ramaSeleccionada == "Femenino")
+    {
+        for (int i = 0; i < fem.Count(); i += 2)
+        {
+            KeyValuePair<string, InfoTorneo> item = fem.ElementAt(i);
+            KeyValuePair<string, InfoTorneo>? item2 = i + 1 < fem.Count ? fem.ElementAt(i + 1) : null;
+        
+            <div class="@((i / 2) % 2 == 0 ? "container-primary" : "container-secondary")">
+                <div class="row align-items-center m-0 p-0">
+                    <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-1 order-md-2") @(item2 == null ? " offset-md-3" : "")">
+                        <h2 class="text-center pt-3">@item.Value.Etiqueta</h2>
+                        <p>
+                            @item.Value.Nombre<br>
+                            @item.Value.Lugar<br>
+                            @item.Value.Puesto
+                        </p>
+                    </div>
+                    <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-2 order-md-1")">
+                        <div class="foto-modalidad">
+                            <img src="@($"images/resultados/fem/fem{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                        </div>
+                    </div>
+
+                    @if (item2 != null)
+                    {
+                        <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-3 order-md-4")">
+                            <h2 class="text-center pt-3">@item2.Value.Value.Etiqueta</h2>
+                            <p>
+                                @item2.Value.Value.Nombre<br>
+                                @item2.Value.Value.Lugar<br>
+                                @item2.Value.Value.Puesto
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-4 order-md-3")">
+                            <div class="foto-modalidad">
+                                <img src="@($"images/resultados/fem/fem{item2.Value.Key}.jpg")" class="mod-img"
+                                     alt="@item2.Value.Key" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+
+    @if (ramaSeleccionada == "Masculino")
+    {
+        for (int i = 0; i < masc.Count(); i += 2)
+        {
+            KeyValuePair<string, InfoTorneo> item = masc.ElementAt(i);
+            KeyValuePair<string, InfoTorneo>? item2 = i + 1 < masc.Count ? masc.ElementAt(i + 1) : null;
+        
+            <div class="@((i / 2) % 2 == 0 ? "container-primary" : "container-secondary")">
+                <div class="row align-items-center m-0 p-0">
+                    <div
+                        class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-1 order-md-2") @(item2 == null ? " offset-md-3" : "")">
+                        <h2 class="text-center pt-3">@item.Value.Etiqueta</h2>
+                        <p>
+                            @item.Value.Nombre<br>
+                            @item.Value.Lugar<br>
+                            @item.Value.Puesto
+                        </p>
+                    </div>
+                    <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-2 order-md-1")">
+                        <div class="foto-modalidad">
+                            <img src="@($"images/resultados/masc/masc{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                        </div>
+                    </div>
+
+                    @if (item2 != null)
+                    {
+                        <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-3 order-md-4")">
+                            <h2 class="text-center pt-3">@item2.Value.Value.Etiqueta</h2>
+                            <p>
+                                @item2.Value.Value.Nombre<br>
+                                @item2.Value.Value.Lugar<br>
+                                @item2.Value.Value.Puesto
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-4 order-md-3")">
+                            <div class="foto-modalidad">
+                                <img src="@($"images/resultados/masc/masc{item2.Value.Key}.jpg")" class="mod-img"
+                                     alt="@item2.Value.Key" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+
+    @if (ramaSeleccionada == "Junior")
+    {
+        for (int i = 0; i < Junior.Count(); i += 2)
+        {
+            KeyValuePair<string, InfoTorneo> item = Junior.ElementAt(i);
+            KeyValuePair<string, InfoTorneo>? item2 = i + 1 < Junior.Count ? Junior.ElementAt(i + 1) : null;
+        
+            <div class="@((i / 2) % 2 == 0 ? "container-primary" : "container-secondary")">
+                <div class="row align-items-center m-0 p-0">
+                    <div
+                        class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-1 order-md-2") @(item2 == null ? " offset-md-3" : "")">
+                        <h2 class="text-center pt-3">@item.Value.Etiqueta</h2>
+                        <p>
+                            @item.Value.Nombre<br>
+                            @item.Value.Lugar<br>
+                            @item.Value.Puesto
+                        </p>
+                    </div>
+                    <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-2 order-md-1")">
+                        <div class="foto-modalidad">
+                            <img src="@($"images/resultados/Junior/Junior{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                        </div>
+                    </div>
+
+                    @if (item2 != null)
+                    {
+                        <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-3 order-md-4")">
+                            <h2 class="text-center pt-3">@item2.Value.Value.Etiqueta</h2>
+                            <p>
+                                @item2.Value.Value.Nombre<br>
+                                @item2.Value.Value.Lugar<br>
+                                @item2.Value.Value.Puesto
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-4 order-md-3")">
+                            <div class="foto-modalidad">
+                                <img src="@($"images/resultados/Junior/Junior{item2.Value.Key}.jpg")" class="mod-img"
+                                     alt="@item2.Value.Key" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+}
+
+@if (modalidadSeleccionada == "Playa")
+{
+    for (int i = 0; i < playa.Count(); i += 2)
+    {
+        KeyValuePair<string, InfoTorneo> item = playa.ElementAt(i);
+        KeyValuePair<string, InfoTorneo>? item2 = i + 1 < playa.Count ? playa.ElementAt(i + 1) : null;
         
         <div class="@((i / 2) % 2 == 0 ? "container-primary" : "container-secondary")">
             <div class="row align-items-center m-0 p-0">
-                <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-1 order-md-2")">
-                    <h2 class="text-center pt-3">@item.Key</h2>
+                <div
+                    class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-1 order-md-2") @(item2 == null ? " offset-md-3" : "")">
+                    <h2 class="text-center pt-3">@item.Value.Etiqueta</h2>
                     <p>
                         @item.Value.Nombre<br>
                         @item.Value.Lugar<br>
@@ -52,39 +263,45 @@
                 </div>
                 <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-2 order-md-1")">
                     <div class="foto-modalidad">
-                        <img src="@($"images/resultados/mix/mix{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                        <img src="@($"images/resultados/playa/playa{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
                     </div>
                 </div>
 
-                <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-3 order-md-4")">
-                    <h2 class="text-center pt-3">@item2.Key</h2>
-                    <p>
-                        @item2.Value.Nombre<br>
-                        @item2.Value.Lugar<br>
-                        @item2.Value.Puesto
-                    </p>
-                </div>
-                <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-4 order-md-3")">
-                    <div class="foto-modalidad">
-                        <img src="@($"images/resultados/mix/mix{item2.Key}.jpg")" class="mod-img" alt="@item2.Key" />
+                @if (item2 != null)
+                {
+                    <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-3 order-md-4")">
+                        <h2 class="text-center pt-3">@item2.Value.Value.Etiqueta</h2>
+                        <p>
+                            @item2.Value.Value.Nombre<br>
+                            @item2.Value.Value.Lugar<br>
+                            @item2.Value.Value.Puesto
+                        </p>
                     </div>
-                </div>
+                    <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-4 order-md-3")">
+                        <div class="foto-modalidad">
+                            <img src="@($"images/resultados/playa/playa{item2.Value.Key}.jpg")" class="mod-img"
+                                 alt="@item2.Value.Key" />
+                        </div>
+                    </div>
+                }
             </div>
         </div>
     }
 }
 
-@if (opcionSeleccionada == "Masculino")
+
+@if (modalidadSeleccionada == "JuegosNacionales")
 {
-    for (int i = 0; i < masc.Count(); i+=2)
+    for (int i = 0; i < juegosNacionales!.Count(); i += 2)
     {
-        var item = masc.ElementAt(i);
-        var item2 = i + 1 < masc.Count ? masc.ElementAt(i + 1): new();
+        KeyValuePair<string, InfoTorneo> item = juegosNacionales.ElementAt(i);
+        KeyValuePair<string, InfoTorneo>? item2 = i + 1 < juegosNacionales.Count ? juegosNacionales.ElementAt(i + 1) : null;
         
         <div class="@((i / 2) % 2 == 0 ? "container-primary" : "container-secondary")">
             <div class="row align-items-center m-0 p-0">
-                <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-1 order-md-2")">
-                    <h2 class="text-center pt-3">@item.Key</h2>
+                <div
+                    class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-1 order-md-2") @(item2 == null ? " offset-md-3" : "")">
+                    <h2 class="text-center pt-3">@item.Value.Etiqueta</h2>
                     <p>
                         @item.Value.Nombre<br>
                         @item.Value.Lugar<br>
@@ -93,51 +310,28 @@
                 </div>
                 <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-2 order-md-1")">
                     <div class="foto-modalidad">
-                        <img src="@($"images/resultados/masc/masc{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
+                        <img src="@($"images/resultados/juegosNacionales/jn{item.Key}.jpg")" class="mod-img" alt="@item.Key" />
                     </div>
                 </div>
 
-                <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-3 order-md-4")">
-                    <h2 class="text-center pt-3">@item2.Key</h2>
-                    <p>
-                        @item2.Value.Nombre<br>
-                        @item2.Value.Lugar<br>
-                        @item2.Value.Puesto
-                    </p>
-                </div>
-                <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-4 order-md-3")">
-                    <div class="foto-modalidad">
-                        <img src="@($"images/resultados/masc/masc{item2.Key}.jpg")" class="mod-img" alt="@item2.Key" />
+                @if (item2 != null)
+                {
+                    <div class="col-md-2 col-sm-12 px-3 @((i / 2) % 2 == 0 ? "" : "order-3 order-md-4")">
+                        <h2 class="text-center pt-3">@item2.Value.Value.Etiqueta</h2>
+                        <p>
+                            @item2.Value.Value.Nombre<br>
+                            @item2.Value.Value.Lugar<br>
+                            @item2.Value.Value.Puesto
+                        </p>
                     </div>
-                </div>
+                    <div class="col-md-4 col-sm-12 m-0 p-0 @((i / 2) % 2 == 0 ? "" : "order-4 order-md-3")">
+                        <div class="foto-modalidad">
+                            <img src="@($"images/resultados/juegosNacionales/jn{item2.Value.Key}.jpg")" class="mod-img"
+                                 alt="@item2.Value.Key" />
+                        </div>
+                    </div>
+                }
             </div>
         </div>
     }
-}
-
-@if (opcionSeleccionada == "Femenino")
-{
-    <div class="container-primary">
-        <h1 class="text-center p-3 pb-0">3</h1>
-    </div>
-}
-
-@if (opcionSeleccionada == "Playa")
-{
-    <div class="container-primary">
-        <h1 class="text-center p-3 pb-0">4</h1>
-    </div>
-}
-
-@if (opcionSeleccionada == "Sub-24")
-{
-    <div class="container-primary">
-        <h1 class="text-center p-3 pb-0">5</h1>
-
-        <p>
-            IV Juegos Deportivos Nacionales de Mar y Playa 2021<br>
-            Disputado en el Golfo de Morrosquillo, Tolú y Coveñas<br>
-            4.º puesto
-        </p>
-    </div>
 }

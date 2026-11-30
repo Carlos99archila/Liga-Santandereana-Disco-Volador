@@ -2,13 +2,14 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
-
 
 /* CONTENIDO */
 .main-content {
-    padding: 0px;
-    min-height: calc(100vh - 70px);
+    padding: 0;
+    min-height: 0;
+    flex: 0 0 auto;
 }
 
 .header-content {
@@ -16,9 +17,11 @@
     color: var(--color-text);
 }
 
+/* FOOTER */
 .footer-content {
     background-color: var(--color-background-footer);
     color: var(--color-text-footer);
+    width: 100%;
 }
 
 
